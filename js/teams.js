@@ -18,7 +18,7 @@ function card43(m,x,y,w,h,j,side=0){
  g.beginPath();g.rect(0,0,w,h);g.clip()
  if(m!=null){
  let z=Math.min(w*1.23,(h-26)*.81),hh=z*500/360
- if(m===13)crop44(m,0,0,w,h-42,true);else if(m===12)g.drawImage(pick13,150,0,2048*w/(h-42),2048,0,0,w,h-42);else g.drawImage(portrait,m%6*360,Math.floor(m/6)*500,360,500,(w-z)/2,(h-hh)/2-12,z,hh)
+ if(m>=13)crop44(m,0,0,w,h-42,true);else if(m===12)g.drawImage(pick13,150,0,2048*w/(h-42),2048,0,0,w,h-42);else g.drawImage(portrait,m%6*360,Math.floor(m/6)*500,360,500,(w-z)/2,(h-hh)/2-12,z,hh)
  g.fillStyle='#100e1bec';g.fillRect(0,h-42,w,42)
  g.font='bold 24px Arial,DejaVu Sans,sans-serif';g.fillStyle='#fff6d2';g.textAlign='center';g.fillText(names[m],w/2,h-13,w-10)
  }else text('+',w/2,h/2,80,'#ffe7ad')
@@ -32,6 +32,7 @@ function page43(){
 // Centre of the face, crop width and upper-body width in the portrait atlas.
 const faces44=[[190,155,210,285],[188,165,215,285],[185,180,220,285],[180,175,215,285],[195,160,210,280],[182,165,215,285],[185,165,215,285],[185,165,215,285],[185,180,220,285],[185,185,220,285],[185,205,225,295],[185,175,215,275]]
 function crop44(m,x,y,w,h,large){
+ if(m===14){const sh=large?756:390,sw=Math.round(sh*w/h);if(pick15.naturalWidth)g.drawImage(pick15,629-sw/2,large?0:168,sw,sh,x,y,w,h);return}
  if(m===13){
   // Centre on the visor, with more room for the torso on tall cards.
   const sh=large?720:380,sw=sh*w/h

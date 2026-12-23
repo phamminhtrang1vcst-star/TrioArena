@@ -31,7 +31,7 @@ function height(a){
  if(a.m===9&&a.n===2&&a.t<16)return 74*Math.sin(Math.PI*a.t/16)
  if(a.m===8&&!a.jump&&!a.fly&&!a.bind&&!a.bounce&&!a.fall)return appleLift(a)
  if(a.m===7&&!a.jump&&!a.fly&&!a.bind&&!a.bounce&&!a.fall)return a.n===4&&a.hit?161*(phase(a.t,57,70)-phase(a.t,71,77)):a.n===1?62*(phase(a.t,7,13)-phase(a.t,14,24)):0
- if(a.m===6&&a.n===2&&a.v===5)return 154*Math.sin(Math.PI*a.t/a.len);if(a.fall)return 170*a.fall/8;if(a.m===13&&!a.jump&&!a.fly&&!a.bind&&!a.bounce)return 0
+ if(a.m===6&&a.n===2&&a.v===5)return 154*Math.sin(Math.PI*a.t/a.len);if(a.fall)return 170*a.fall/8;if((a.m===13||a.m===14)&&!a.jump&&!a.fly&&!a.bind&&!a.bounce)return 0
  if(a.m>=3&&!a.jump&&!a.fly&&!a.bind&&!a.bounce)return a.m===5?goldHeight(a):berryHeight(a);return a.bind?156:a.fly?launchHeight(a):a.rebound?(a.bounce>=30?0:85*Math.sin(Math.PI*a.bounce/30)):a.bounce?169*Math.sin(Math.PI*a.bounce/48):a.jump?214*Math.sin(Math.PI*a.jump/46):0}
 function next(a){
  if(!a.m||!a.hit)return -1
@@ -53,7 +53,7 @@ function advance(a,speed,stop){
 // V28: stage-specific timing. Keep native strike frames and final recovery.
 const linkRatio=[0,.667,.671,.729,.75,.785]
 const dashSpeed=[44,44,43,41,39,36,32,28,24,20,16,13,10]
-function lastNormal(a){return [5,5,5,4,3,a.light?6:5,5,5,5,6,5,5,5][a.m]}
+function lastNormal(a){return [5,5,5,4,3,a.light?6:5,5,5,5,6,5,5,5,5,6][a.m]}
 function linkTick(a){if(swordCombo(a)&&a.chain<5)return [0,22,29,37,32][a.chain];return a.chain>=lastNormal(a)?a.len:Math.round(a.len*linkRatio[a.chain])}
 function normalReady(a){return a.n===0&&a.confirm&&a.t>=linkTick(a)&&a.t<a.len}
 function normalInput(a,held=false){
@@ -113,6 +113,7 @@ function perform(a,n){if(P.some(p=>p.m===6&&p.n===4&&p.t<48))return
  a.dashCount--;a.n=8;a.t=0;a.len=13;a.hit=false;a.queue=-1;a.inv=Math.max(9,a.inv);return
  }
  if(!a.m&&[1,2,4].includes(n))return nqAct(a,n)
+ if(a.m===14)return peachAct(a,n)
  if(a.m===13)return grapeAct(a,n)
  if(a.m===12)return act13(a,n)
  if(a.m===11)return plumAct(a,n)

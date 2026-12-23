@@ -1,4 +1,5 @@
 function defense(a){
+ if(a.m===14&&a.n===1)return 4
  if(a.inv||a.m===13&&(a.n===4||a.n===1&&a.t>=2&&a.t<=19)||a.m===11&&(a.n===4||a.n===1&&!a.plumS1Alt&&a.t>=5&&a.t<=30||a.n===2&&a.plumTP&&a.t<=20||a.n===0&&a.chain===3&&a.t<=7)||a.m===10&&(a.n===4||a.n===2&&a.t<=25)||a.m===8&&a.n===4&&a.t>=30||a.m===7&&a.n===4&&a.hit||a.m===6&&a.n===4)return 4
  if(a.m===11&&a.n===3&&a.plumCounter)return 2
  if(a.m===10&&(a.n===3&&a.t<=28||a.n===1&&a.t<=38||a.n===2&&a.t<=36))return 2
@@ -12,11 +13,11 @@ function defense(a){
  return 0
 }
 function profile(a,b,n){
- const basic=n===0||n===6,last=n===6||basic&&a.chain===[5,5,5,4,3,a.light?6:5,5,5,5,6,5,5,5,5][a.m]
+ const basic=n===0||n===6,last=n===6||basic&&a.chain===[5,5,5,4,3,a.light?6:5,5,5,5,6,5,5,5,5,6][a.m]
  const grab=a.m===12&&a.t===9&&["grab","pierce"].includes(a.variant)||n===2&&((a.m===0&&b.fly&&a.marks===1)||(a.m===1&&(b.slow||frame-a.rush<75||a.marks>=2)))
- const sweep=a.m===13&&(n===1||n===0&&a.chain===5||n===4&&a.t===62)||a.m===12&&n===1||a.m===5&&!a.light&&n===2&&a.vert>.4||a.m===10&&(n===2||n===3||n===0&&a.chain===5||n===1&&a.t===35||n===4&&a.t===14)||a.m===11&&(n===0&&a.chain>=4||n===1&&a.plumSweep||n===2||n===3&&a.plumCounter||n===4&&a.t===62)
- const finish=last&&a.m!==8&&!(a.m===2&&n===0&&!a.enhanced&&a.t<65)&&!(a.m===5&&!a.light)||n===5&&a.m===1||n===4&&(a.m<2||a.m===3||a.m===5&&a.t===57||a.m===10&&a.t===62||a.m===11&&a.t===62||a.m===13&&a.t===62)
- return {grab,sweep,finish,ground:sweep||n===4&&[0,1,3,5,10,11,13].includes(a.m)||a.m===10&&n===0&&a.chain===5,force:n===4&&(a.power||a.m===10||a.m===13)?3:n===4||grab||a.m===10&&(n===2||n===3)||a.m===11&&(n===2||n===3&&a.plumCounter)||a.m===5&&!a.light&&basic&&a.chain===3?2:basic&&!last?0:1}
+ const sweep=a.m===14&&(n===1||n===2||n===4||n===0&&(a.chain===3||a.chain===6))||a.m===13&&(n===1||n===0&&a.chain===5||n===4&&a.t===62)||a.m===12&&n===1||a.m===5&&!a.light&&n===2&&a.vert>.4||a.m===10&&(n===2||n===3||n===0&&a.chain===5||n===1&&a.t===35||n===4&&a.t===14)||a.m===11&&(n===0&&a.chain>=4||n===1&&a.plumSweep||n===2||n===3&&a.plumCounter||n===4&&a.t===62)
+ const finish=last&&a.m!==8&&!(a.m===2&&n===0&&!a.enhanced&&a.t<65)&&!(a.m===5&&!a.light)||n===5&&a.m===1||n===4&&(a.m<2||a.m===3||a.m===5&&a.t===57||a.m===10&&a.t===62||a.m===11&&a.t===62||a.m===13&&a.t===62||a.m===14&&a.t===64)
+ return {grab,sweep,finish,ground:sweep||n===4&&[0,1,3,5,10,11,13].includes(a.m)||a.m===10&&n===0&&a.chain===5,force:a.m===14&&a.n===1&&a.variant==="s11"?3:n===4&&(a.power||a.m===10||a.m===13)?3:n===4||grab||a.m===10&&(n===2||n===3)||a.m===11&&(n===2||n===3&&a.plumCounter)||a.m===5&&!a.light&&basic&&a.chain===3?2:basic&&!last?0:1}
 }
 function eligible(a){
  return mode==='play'&&!delay&&a.hp&&!mageLock()&&!a.escape&&!a.inv&&!a.bind&&!a.prone&&(a.stun||a.fly||a.bounce||a.fall||a.grace&&a.n<0&&!a.jump)

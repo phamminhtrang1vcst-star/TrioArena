@@ -15,4 +15,5 @@ Mã trong thư viện theo thứ tự đòn thường thứ ba / kỹ năng / tu
 - Dưa Hấu — TA0136 / TA0085 / TA0022
 - Mận — TA1850 / TA0643 / TA1880
 - Măng Cụt — TA2042 / TA2034 / TA1591
+- Đào Thích Khách — TA2370 / TA0649 / TA0863 *(tạm mượn giọng Dâu)*
 - Nho Tia Chớp — TA2370 / TA0649 / TA0863 *(tạm mượn giọng nữ Dâu; chờ nghe thử và thay clip riêng)*

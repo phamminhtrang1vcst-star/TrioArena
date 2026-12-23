@@ -46,4 +46,15 @@ for(const pose of [{},{walk:1},{jump:10},{stun:4},{prone:8},{n:8},{n:0,chain:1},
  grapeDraw(a)
  assert(grapeTiles>before)
 }
-console.log('GRAPE 182 OK + 12 render checks')`)
+console.log('GRAPE 182 OK + 12 render checks')
+for(let dir of [-1,1])for(let m=0;m<15;m++)for(let seq of ['0','1','111','222','12','4','miss']){
+ teams=[[14,0,1],[m,2,3]];reset();delay=0;let [a,b]=P;a.r=100;a.f=dir;b.f=-dir;a.x=800;b.x=a.x+dir*(seq==='miss'?1200:190)
+ step();press(seq==='miss'?4:+seq[0]);let k=1,max=0
+ for(let i=0;i<220;i++){step();if(seq==='0'&&normalReady(a)&&max<6)normalInput(a);max=Math.max(max,a.chain||0);if(k<seq.length&&a.n>0&&a.t===a.len-5)press(+seq[k++]);paint()}
+ if(m===0&&dir===1)console.log('peach',seq,12000-b.hp,max,a.chakra)
+ assert(seq==='miss'?b.hp===12000:b.hp<12000,seq+' '+m);assert(Number.isFinite(a.x+b.x+b.hp));if(seq==='0')assert.equal(max,6)
+}
+draft=true;picks=[];drawDraft();choose43(971+4*120+20,200+2*151+20);assert.deepEqual(picks,[14]);picks=[14,0,1];drawDraft();draft=false;teams=[[14,0,1],[13,2,3]];lineup(100,false)
+teams=[[14,0,1],[11,2,3]];reset();delay=0;{let [pa,pb]=P;peachTick(pa);pb.x=pa.x+140;pa.peachBits=15;pa.r=100;peachAct(pa,4);assert(pa.special&&Number.isFinite(height(pa)));pa.t=64;pb.hp=1500;peachStep(pa);assert.equal(pb.hp,840);assert.equal(pb.m,11);assert.equal(pa.m,14);assert.deepEqual(teams,[[14,0,1],[11,2,3]])}
+console.log('PEACH OK')
+`)

@@ -12,7 +12,8 @@ const soundIDs=[
  [1800,2190,820,90,1498,1582,2461],
  [37,1366,1305,403,1851,305,1978],
  [37,1305,1565,403,1851,305,1978],
- [1641,1366,1565,820,1498,305,2461]
+ [1641,1366,1565,820,1498,305,2461],
+ [1240,1565,1305,164,1851,104,2354]
 ]
 const samples=new Map(),voices=new Set()
 let mix
@@ -57,7 +58,7 @@ function initAudio(){
 function weaponStyle(a){
  if(!a)return 'fist'
  if(a.m===5)return a.light?'blade':'heavy'
- return ['fist','heavy','blade','blade','fist','heavy','magic','blade','heavy','blade','heavy','blade','blade','blade'][a.m]
+ return ['fist','heavy','blade','blade','fist','heavy','magic','blade','heavy','blade','heavy','blade','blade','blade','blade'][a.m]
 }
 function playSFX(a,type='hit',chain=0){
  if(online&&!seat&&playing)sounds47.push([a?.i||0,type,chain])
@@ -92,8 +93,8 @@ function tone(n){playSFX(P?.[0],n===2?'cast':n>=3?'ult':'hit')}
 
 
 // Rows follow roster order. Columns are combo, skill, ultimate.
-const dialogIDs=[[891, 477, 409], [1088, 1361, 1980], [1277, 632, 619], [2370, 649, 863], [102, 96, 104], [2298, 2254, 1036], [1727, 976, 1417], [1728, 1796, 1725], [254, 2353, 1084], [1157, 2371, 2236], [136, 85, 22], [1850, 643, 1880], [2042, 2034, 1591], [2370, 649, 863]]
-const dialogRates=[.94,.92,1.05,1.06,1,.98,.99,.97,1,1,.96,.89,1,1.04]
+const dialogIDs=[[891, 477, 409], [1088, 1361, 1980], [1277, 632, 619], [2370, 649, 863], [102, 96, 104], [2298, 2254, 1036], [1727, 976, 1417], [1728, 1796, 1725], [254, 2353, 1084], [1157, 2371, 2236], [136, 85, 22], [1850, 643, 1880], [2042, 2034, 1591], [2370, 649, 863], [2370, 649, 863]]
+const dialogRates=[.94,.92,1.05,1.06,1,.98,.99,.97,1,1,.96,.89,1,1.04,1.04]
 let speaking=null
 function playDialog(a,k){
  const clip=samples.get(30000+dialogIDs[a?.m]?.[k])

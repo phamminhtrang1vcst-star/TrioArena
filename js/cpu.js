@@ -32,6 +32,7 @@ function cpu(a){
  if(a.m===13&&grapeLink(a,2)){act(a,2);return}
  if(a.m===12&&a.t===14&&link13(a,a.flowKey)){act(a,a.flowKey);return}
  if(a.n>=0||frame%21)return
+ if(a.m===14){act(a,a.r===100&&gap<520?4:a.chakra>=1&&gap<420?(frame%2?1:2):0);return}
  if(a.m===13){act(a,a.r===100&&gap<520?4:!a.cd[2]&&gap<500?2:!a.cd[1]&&gap<420?1:0);return}
  if(a.m===12){if(gap<740)act(a,a.r===100&&gap<470?4:!a.cd[2]?2:gap<325&&!a.cd[1]?1:gap<300?0:3);return}
  if(a.m===11){

@@ -60,7 +60,7 @@ function simulationTick(){
  if(a.m&&a.expiry&&!--a.expiry)a.marks=0
  if(!a.m&&!other(a).stun)a.marks=0
  }
- for(const a of P)if(a.m===13)grapeTick(a);else if(a.m===12)tick13(a);else if(a.m===9)a.fx=a.fx.filter(e=>frame-e.time<22);else if(a.m===10)a.fx=a.fx.filter(e=>frame-e.time<36);else if(a.m===11){a.fx=a.fx.filter(e=>frame-e.time<44);if(a.kunaiTimer>0)a.kunaiTimer--;if(a.plumMark>0)a.plumMark--;if(a.plumS1Kunai>0)a.plumS1Kunai--}
+ for(const a of P)if(a.m===14)peachTick(a);else if(a.m===13)grapeTick(a);else if(a.m===12)tick13(a);else if(a.m===9)a.fx=a.fx.filter(e=>frame-e.time<22);else if(a.m===10)a.fx=a.fx.filter(e=>frame-e.time<36);else if(a.m===11){a.fx=a.fx.filter(e=>frame-e.time<44);if(a.kunaiTimer>0)a.kunaiTimer--;if(a.plumMark>0)a.plumMark--;if(a.plumS1Kunai>0)a.plumS1Kunai--}
  P.forEach(combatTick);for(let a of P)if(a.m===6)inputFor(a,()=>mageTick(a))
  for(let a of (frame%2?P:[P[1],P[0]])){
  if(a.n<0)continue
@@ -76,11 +76,11 @@ function simulationTick(){
  if(a.n===8||a.m===6&&a.n===2&&[3,4,7].includes(a.v))playSFX(a,'dash')
  }
  if(a.m===6&&a.n===1&&a.t===9||a.m===5&&a.light&&a.n===2&&a.t===7)playSFX(a,'cast')
- if(a.n===4&&a.t===[46,36,53,48,48,57,121,77,72,78,62,62,62,62][a.m]){
+ if(a.n===4&&a.t===[46,36,53,48,48,57,121,77,72,78,62,62,62,62,64][a.m]){
  a.boom=frame;playSFX(a,'ult')
  }
  if(a.n===8)a.x+=a.f*dashSpeed[a.t-1]
- else if(a.m===13)grapeStep(a);else if(a.m===12)step13(a);else if(a.m===11)plumStep(a);else if(a.m===10)melonStep(a);else if(a.m===9)thornStep(a);else if(a.m===8)appleStep(a);else if(a.m===7)duStep(a);else if(!a.m)nqStep(a);else if(a.m===6)mageStep(a);else if(a.m===5)goldStep(a);else if(a.m===4)kStep(a)
+ else if(a.m===14)peachStep(a);else if(a.m===13)grapeStep(a);else if(a.m===12)step13(a);else if(a.m===11)plumStep(a);else if(a.m===10)melonStep(a);else if(a.m===9)thornStep(a);else if(a.m===8)appleStep(a);else if(a.m===7)duStep(a);else if(!a.m)nqStep(a);else if(a.m===6)mageStep(a);else if(a.m===5)goldStep(a);else if(a.m===4)kStep(a)
  else if(a.m===3)berryStep(a)
  else if(a.m===2)bladeStep(a)
  else{
@@ -114,7 +114,7 @@ function simulationTick(){
  if(!online) cpu(P[1])
  for(let a of P)a.x=Math.min(2130,Math.max(-565,a.x))
  let separation=152*Math.sqrt(Math.max(0,1-((P[0].depth-P[1].depth)/52)**2))
- if(!P.some(a=>swordCombo(a)&&a.cross&&a.chain>=3)&&dist(P[0])<separation&&!P.some(a=>a.jump||a.n===8||a.m===13&&(a.n===1||a.n===4)||a.m===11&&(a.n===1||a.n===2||a.n===3||a.n===4)||a.m===10&&(a.n===2||a.n===3||a.n===4)||a.m===9&&(a.n===0&&a.chain===6||a.n===1&&a.second)||a.m===7&&a.n===2&&a.t<=19||a.m===6&&(a.n===2&&[3,4,7].includes(a.v)||a.n===0&&a.chain===5)||a.m===5&&(a.n===4||a.n===0&&a.light&&a.chain===4&&a.drive))){
+ if(!P.some(a=>swordCombo(a)&&a.cross&&a.chain>=3)&&dist(P[0])<separation&&!P.some(a=>a.jump||a.n===8||a.m===14&&(a.n===1||a.n===2||a.n===4||a.n===0&&a.chain===3)||a.m===13&&(a.n===1||a.n===4)||a.m===11&&(a.n===1||a.n===2||a.n===3||a.n===4)||a.m===10&&(a.n===2||a.n===3||a.n===4)||a.m===9&&(a.n===0&&a.chain===6||a.n===1&&a.second)||a.m===7&&a.n===2&&a.t<=19||a.m===6&&(a.n===2&&[3,4,7].includes(a.v)||a.n===0&&a.chain===5)||a.m===5&&(a.n===4||a.n===0&&a.light&&a.chain===4&&a.drive))){
  let l=P[0].x<P[1].x?P[0]:P[1],mid=Math.max(-565+separation/2,Math.min(2130-separation/2,(P[0].x+P[1].x)/2));l.x=mid-separation/2;other(l).x=mid+separation/2}
  follow47()
  checkKO()
