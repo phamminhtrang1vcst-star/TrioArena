@@ -60,6 +60,7 @@ function weaponStyle(a){
 function playSFX(a,type='hit',chain=0){
  if(online&&!seat&&playing)sounds47.push([a?.i||0,type,chain])
  if(!audio||audio.state!=='running'||!noiseBuf)return
+ if(type==="voice")return playDialog(a,chain)
  if(sampleFX(a,type,chain)||type==="land")return
  const now=audio.currentTime,style=weaponStyle(a)
  const fast=a&&(a.m===4||a.m===6),blade=style==='blade',heavy=style==='heavy',magic=style==='magic'
@@ -87,3 +88,26 @@ function playSFX(a,type='hit',chain=0){
 }
 function tone(n){playSFX(P?.[0],n===2?'cast':n>=3?'ult':'hit')}
 
+
+// Rows follow roster order. Columns are combo, skill, ultimate.
+const dialogIDs=[[891, 477, 409], [1088, 1361, 1980], [1277, 632, 619], [2370, 649, 863], [102, 96, 104], [2298, 2254, 1036], [1727, 976, 1417], [1728, 1796, 1725], [254, 2353, 1084], [1157, 2371, 2236], [136, 85, 22], [1850, 643, 1880], [2042, 2034, 1591]]
+const dialogRates=[.94,.92,1.05,1.06,1,.98,.99,.97,1,1,.96,.89,1]
+let speaking=null
+function playDialog(a,k){
+ const clip=samples.get(30000+dialogIDs[a?.m]?.[k])
+ if(!clip||!mix)return
+ const t=audio.currentTime
+ if(speaking){
+  if(k<=speaking.k||t-speaking.t<.24&&k!==2)return
+  speaking.g.gain.linearRampToValueAtTime(0,t+.025)
+  speaking.s.stop(t+.03)
+ }
+ const s=audio.createBufferSource(),g=audio.createGain()
+ s.buffer=clip;s.playbackRate.value=dialogRates[a.m]
+ g.gain.setValueAtTime([.51,.65,.8][k],t)
+ s.connect(g);g.connect(mix)
+ const start=t+(speaking?.032:0)
+ speaking={s,g,k,t}
+ s.onended=()=>{if(speaking?.s===s)speaking=null;s.disconnect();g.disconnect()}
+ s.start(start)
+}

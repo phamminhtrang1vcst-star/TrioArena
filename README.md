@@ -1,4 +1,6 @@
-# Trio Arena V50
+# Trio Arena V51
+
+[Bảng công việc và bàn giao](WORKFLOW.md) · [Kho 2.581 mẫu âm thanh](reference/audio/README.md) · [39 giọng đã gán](VOICE.md)
 
 Game đối kháng 2.5D, 13 đấu sĩ, mỗi đội chọn 3 tướng.
 

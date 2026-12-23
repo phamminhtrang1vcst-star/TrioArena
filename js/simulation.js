@@ -69,6 +69,9 @@ function simulationTick(){
  a.t++
  if(a.t===1){
  a.confirm=false;a.follow=0
+ if(a.n===4)playSFX(a,'voice',2)
+ else if(a.n>=1&&a.n<=3)playSFX(a,'voice',1)
+ else if(a.n===0&&a.chain===3)playSFX(a,'voice',0)
  if(a.n===0&&a.m!==8)playSFX(a,'swing',a.chain)
  if(a.n===8||a.m===6&&a.n===2&&[3,4,7].includes(a.v))playSFX(a,'dash')
  }
