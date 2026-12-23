@@ -268,7 +268,7 @@ function plumDraw(a){
  if(n===4)j=t<10?10:t<38?8:t<52?12:t<68?13:15
  g.save();g.translate(a.x,floor-height(a));g.scale(a.f,1)
  let im=imgs[61],w=im.width/4,h=im.height/4
- const tile=x=>g.drawImage(im,j%4*w,Math.floor(j/4)*h,w,h,x-145,-260,290,290)
+ const tile=x=>g.drawImage(im,j%4*w,Math.floor(j/4)*h,w,h,x-95.5,-189,191,191)
  if(n===1&&!a.plumS1Alt&&t>=5&&t<=31||n===2&&t>=3&&t<=20||n===3&&a.plumCounter&&t<=45||n===4&&t>=10&&t<=38){
   g.save();g.globalAlpha=.28;tile(-110);g.globalAlpha=.52;tile(-55);g.restore()
  }

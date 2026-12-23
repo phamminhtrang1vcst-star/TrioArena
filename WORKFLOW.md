@@ -74,6 +74,7 @@ Sáu tên trên là quy trình đã ghi nhận trong Gemini. Công cụ tiếp n
 - [x] Chốt quy trình bốn bước cho tướng mới và ghi lại sáu kỹ năng ở mục 3.
 - [x] [V51 · 3fc75a7](https://github.com/phamminhtrang1vcst-star/TrioArena/commit/3fc75a7d236a3cc2f3e614f8fc4558e1eb741303) · Gán 39 giọng cho 13 đấu sĩ. Tách kho tham khảo khỏi dữ liệu tải trong trận.
 - [x] Chạy node check.cjs (Node.js 22 theo bảng gốc). 216 tình huống Măng Cụt dùng canvas giả lập. Bài này không kiểm tra hình ảnh, âm thanh hay mạng.
+- [x] Căn Mận Ninja cao ngang Dâu khi đứng cùng làn (khoảng 182 px). Giữ nguyên tầm đánh và hiệu ứng.
 - [ ] Nghe thử trên điện thoại, kiểm tra đòn thứ ba, kỹ năng và ưu tiên tuyệt kỹ khi hai người cùng ra chiêu.
 - [ ] Thử PvP trên hai thiết bị cùng V51, đối chiếu giọng với hành động của cả hai người.
 
