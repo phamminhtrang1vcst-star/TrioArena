@@ -69,4 +69,33 @@ for(const dir of [-1,1])for(const timing of [2,4,9,15]){
  }
  assert.equal(count,6);assert.equal(hp,11480)
 }
+for(let m=0;m<15;m++)for(let v=0;v<15;v++)for(let dir of [-1,1]){
+ teams=[[m,1,2],[v,3,4]];reset();delay=0
+ const [a,b]=P;a.x=800;b.x=800+175*dir;a.f=dir;b.f=-dir;b.escape=900
+ keys.add('KeyA')
+ let hp=b.hp,count=0,free=0
+ for(let i=0;i<650&&!b.safe;i++){
+  step()
+  if(b.hp<hp){hp=b.hp;count++}
+  if(count&&!b.stun&&!b.fly&&!b.fall&&!b.bounce&&!b.prone&&!b.bind&&!b.safe)free++
+ }
+ assert(b.safe&&b.escape>0&&free===0&&count>=3,[m,v,dir,count,free]);assert(!resolve(a,100,20,0));assert.equal(b.hp,hp)
+}
+keys.clear()
+for(const state of ['stun','bind','fly','bounce','fall']){
+ teams=[[14,1,2],[9,3,4]];reset();delay=0
+ const [a,b]=P;b.escape=900
+ for(let i=0;i<BREAK_LIMIT;i++){
+  if(i===80)floorHit(b)
+  if(i===85){assert(resolve(a,50,15,0,1)&&b.swept);b.contactFX=null;b.fly=freeze=0}
+  if(!b.prone)b[state]=6
+  step()
+ }
+ assert(b.breakFall&&b.prone)
+ for(let i=0;i<12;i++)step()
+ assert(b.safe&&!b.stun&&!b.prone&&!b.bind&&b.escape>0)
+ for(let i=0;i<RISE_SAFE;i++)step()
+ assert(resolve(a,100,10,0,1))
+}
+console.log('450 matchups + 5 recovery tests OK')
 `)

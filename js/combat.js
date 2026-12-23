@@ -38,15 +38,45 @@ function substitute(a){
  if(!eligible(a))return
  let b=other(a),x=b.x-b.f*220
  a.ghostFloor=ground(a);a.ghost=a.x;a.ghostY=ground(a)-height(a);a.smoke=25
- if(online)netQueue[a.i]=null;else if(!a.i)queued=null;clearReaction(a);a.bufferF=a.notice=a.grace=0;a.protection=0;a.swept=false;a.escape=900;a.inv=30;a.safe=30
+ if(online)netQueue[a.i]=null;else if(!a.i)queued=null;clearReaction(a);resetPressure(a);a.bufferF=a.notice=a.grace=0;a.protection=0;a.swept=false;a.escape=900;a.inv=30;a.safe=30
  a.x=x< -565||x>2130?b.x+b.f*220:x
  a.f=Math.sign(b.x-a.x);a.walkZ=0
  b.orbUntil=b.stormUntil=0;b.cuts=b.tag=b.seal=b.marks=0
  playSFX(a,'dash')
 }
-function tier(a){return a.protection>=3600?3:a.protection>=2400?2:a.protection>=1200?1:0}
+// Count simulation ticks, not hits. Multi-hit moves share one pressure window.
+const BREAK_LIMIT=240, FREE_RESET=12, RISE_SAFE=42
+function tier(a){
+ const t=a.pressure||0
+ return t>=BREAK_LIMIT||a.protection>=3000?3:t>=195||a.protection>=1900?2:t>=145||a.protection>=1000?1:0
+}
+function resetPressure(a){
+ a.pressure=a.freeTicks=a.protection=a.locked=a.hits=0
+ a.swept=false
+}
+function pressureTick(a){
+ if(a.breakFall){
+  if(!--a.breakFall)recover34(a,RISE_SAFE)
+  return
+ }
+ if(a.stun||a.fly||a.fall||a.bind||a.bounce||a.prone){
+  a.pressure=(a.pressure||0)+1
+  a.freeTicks=0
+ }else if(a.pressure||a.protection||a.hits||a.swept){
+  a.freeTicks=(a.freeTicks||0)+1
+  if(a.freeTicks>=FREE_RESET)resetPressure(a)
+  return
+ }else return
+ if(tier(a)<3||!a.hp)return
+ // Finish a committed ultimate once. Never extend protection for repeated grabs.
+ const attacker=other(a)
+ if(attacker.n===4&&attacker.hit&&a.pressure<BREAK_LIMIT+90)return
+ floorHit(a)
+ a.breakFall=12
+ a.inv=a.prone=a.stun=13
+}
 function recover34(a,ticks){
- clearReaction(a);a.protection=0;a.swept=false;a.rebound=false;a.grace=0;a.inv=a.safe=ticks
+ clearReaction(a);resetPressure(a);a.breakFall=0;a.rebound=false;a.grace=0;a.inv=a.safe=ticks
 }
 function floorHit(b){
  clearReaction(b);b.land=16;b.prone=b.stun=[60,38,16,1][tier(b)]
@@ -62,10 +92,9 @@ function combatTick(a){
  else if(a.bufferF)a.bufferF--
 
  for(let k of ['safe','escape','smoke','push'])if(a[k])a[k]--
- if(a.prone&&!--a.prone)recover34(a,tier(a)===3?60:24)
+ if(!a.breakFall&&a.prone&&!--a.prone)recover34(a,RISE_SAFE)
  if(a.stun||a.fly||a.bind||a.bounce)a.locked++
- else if(!a.prone&&frame-a.lastHit>26){a.hits=a.locked=a.protection=0;a.swept=false}
- if(!a.prone&&!a.bind&&other(a).n!==4&&(a.locked>=540||tier(a)===3))recover34(a,60)
+ pressureTick(a)
  if(a.lift)a.lift--
  if(!a.hits||a.prone)a.airHits=a.lift=0
 }
@@ -143,6 +172,7 @@ function shakeWorld(){
 }
 function resolve(a,dmg,cc,rage,n=a.n){
  const b=other(a),p=profile(a,b,n),armor=defense(b)
+ if(b.breakFall||b.safe||b.inv)return false
  if(a.m===6){
  p.ground=[2,8].includes(a.strike)
  if(p.ground)p.sweep=true
@@ -151,8 +181,8 @@ function resolve(a,dmg,cc,rage,n=a.n){
  if(b.m===6&&b.parryM&&b.energy>=40&&!b.inv&&!b.stun&&n!==4){counterM(b,40);freeze=2;dmg=Math.round(.3*dmg);b.hp=Math.max(0,b.hp-dmg);b.flash=12;b.damage=dmg;if(dmg>0)contact(a,b,n,p.finish||n===4||n===3||dmg>=200);return false}
  if(b.m===6&&b.guard&&n===0)return false
  if(b.m===6&&b.guard)p.force=0
- if(a.m<10&&b.prone&&tier(b)<3&&!b.swept&&[1,2].includes(n)){p.ground=p.sweep=true}
- if(!b.hp||armor===4||armor===3&&p.force<3||b.prone&&(!p.ground||p.sweep&&b.swept))return false
+ if(a.m<10&&b.prone&&tier(b)<2&&!b.swept&&[1,2].includes(n)){p.ground=p.sweep=true}
+ if(!b.hp||armor===4||armor===3&&p.force<3||b.prone&&(tier(b)>=2||!p.ground||p.sweep&&b.swept))return false
  if(b.m===9&&b.n===2&&b.second&&b.t<45&&n!==4){
  b.inv=17;b.powered=true;b.x=a.x-a.f*151;b.f=a.f;b.depth=a.depth;b.t=44;return false
  }
@@ -206,7 +236,7 @@ function resolve(a,dmg,cc,rage,n=a.n){
   return true
  }
  if(p.finish){floorHit(b);b.x+=a.f*(n===4?95:65);return true}
- b.stun=Math.max(b.stun,cc>=34||a.m===14&&n===0?cc:n===0?15:Math.max(cc,n===4||dmg>=140?27:cc))
+ b.stun=Math.max(b.stun,n===0?Math.max(cc,23):Math.max(cc,n===4||dmg>=140?27:cc))
  if(n===0&&!b.fly&&!b.bind&&!b.bounce){b.push=7;b.x+=a.f*6}
  return true
 }

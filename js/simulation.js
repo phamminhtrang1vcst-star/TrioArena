@@ -33,7 +33,7 @@ function simulationTick(){
  mageStep(locked)
  if(locked.t>=locked.len){
  locked.captured=locked.hit=false;locked.n=-1;locked.inv=0
- clearReaction(victim);victim.grace=victim.safe=victim.inv=0
+ recover34(victim,RISE_SAFE)
  checkKO()
  }
  return
