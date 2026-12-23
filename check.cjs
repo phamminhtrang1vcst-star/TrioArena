@@ -16,4 +16,24 @@ for(let dir of [-1,1])for(let m=0;m<12;m++)for(let seq of ['0','11','22','12','2
  assert(Number.isFinite(a.x+b.x+b.hp))
  if(seq==='0')assert.equal(a.chain,5)
 }
-console.log('216 OK')`)
+console.log('216 OK')
+for(let dir of [-1,1])for(let m=0;m<13;m++)for(let seq of ['0','1','2','21','4','42','miss']){
+ teams=[[13,0,1],[m,2,3]];reset();delay=0;let [a,b]=P;a.r=100;a.f=dir;b.f=-dir;a.x=800;b.x=a.x+dir*(seq==='miss'?950:seq==='2'?240:190)
+ const startX=a.x;let maxChain=0,returned=false,ultS2=false
+ press(seq==='miss'?4:+seq[0])
+ for(let i=0;i<180;i++){
+  step();if(seq==='0'&&normalReady(a)&&maxChain<5)normalInput(a);if(a.chain>maxChain)maxChain=a.chain
+  if(seq==='21'&&a.n===2&&a.t===10)press(1)
+  if(seq==='21'&&a.variant==='blinkBack'&&a.t===18&&Math.abs(a.x-startX)<4)returned=true
+  if(seq==='42'&&a.n===4&&a.t===63)press(2)
+  if(seq==='42'&&a.n===2&&a.variant==='storm'&&i>60)ultS2=true
+  if(i%15===0&&m===0)paint()
+ }
+ if(!m&&dir===1)console.log('grape',seq,12000-b.hp)
+ assert(seq==='miss'?b.hp===12000:b.hp<12000);assert(Number.isFinite(a.x+b.x+b.hp))
+ if(seq==='0')assert.equal(maxChain,5)
+ if(seq==='21')assert(returned)
+ if(seq==='42')assert(ultS2)
+}
+teams=[[13,0,1],[12,2,3]];reset();delay=0;draft=true;picks=[];drawDraft();choose43(1363,520);assert.deepEqual(picks,[13]);draft=false;lineup(100,false)
+console.log('GRAPE 182 OK')`)

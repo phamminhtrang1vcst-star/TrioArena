@@ -28,11 +28,11 @@ function paint(){
  g.translate(a.x-a.sparkSide*7*recoil,floor);g.rotate(-a.sparkSide*.14*recoil);g.translate(-a.x,-floor)
  }
  fighterPose(a)
- if(a.prone&&a.m!==12&&a.m!==11&&a.m!==10&&a.m!==8&&a.m!==2&&a.m!==6&&a.m!==0){let u=Math.min(1,(61-a.prone)/7,a.prone/10);g.translate(a.x,floor-28*u);g.rotate(-(a.sparkSide||a.f)*u*1.45);g.translate(-a.x,-floor)}
+ if(a.prone&&a.m!==13&&a.m!==12&&a.m!==11&&a.m!==10&&a.m!==8&&a.m!==2&&a.m!==6&&a.m!==0){let u=Math.min(1,(61-a.prone)/7,a.prone/10);g.translate(a.x,floor-28*u);g.rotate(-(a.sparkSide||a.f)*u*1.45);g.translate(-a.x,-floor)}
  if(!same(...P)&&ground(a)>ground(other(a))&&dist(a)<165)g.globalAlpha=.68
- a.m===12?draw13(a):a.m===11?plumDraw(a):a.m===10?melonDraw(a):a.m===9?thornDraw(a):a.m===8?appleDraw(a):a.m===7?duDraw(a):a.m===6?mageDraw(a):a.m===5?goldDraw(a):a.m===4?kabuto(a):a.m===3?berry(a):a.m===2?citrus(a):a.m?dark(a):hero(a);g.restore()
+ a.m===13?grapeDraw(a):a.m===12?draw13(a):a.m===11?plumDraw(a):a.m===10?melonDraw(a):a.m===9?thornDraw(a):a.m===8?appleDraw(a):a.m===7?duDraw(a):a.m===6?mageDraw(a):a.m===5?goldDraw(a):a.m===4?kabuto(a):a.m===3?berry(a):a.m===2?citrus(a):a.m?dark(a):hero(a);g.restore()
  }
- for(const a of P)if(a.m===7)duEffects(a);else if(a.m===8)appleEffects(a);else if(a.m===9)thornFX(a);else if(a.m===10)melonFX(a);else if(a.m===11)plumFX(a);else if(a.m===12)fx13(a)
+ for(const a of P)if(a.m===7)duEffects(a);else if(a.m===8)appleEffects(a);else if(a.m===9)thornFX(a);else if(a.m===10)melonFX(a);else if(a.m===11)plumFX(a);else if(a.m===12)fx13(a);else if(a.m===13)grapeFX(a)
  marks();paintDarts();for(const a of P)if(!a.m)nqFX(a)
  for(let a of P){
  spark(a)
@@ -55,6 +55,7 @@ function paint(){
  if(me.m===6&&(i===1&&frame<me.freeOne||i===2&&frame<me.freeDash))cool=0
  if(sky&&(i===1||i===2))cool=me['air'+i]
  if(berryMode&&i===3)cool=sky||me.stock?0:me.reload
+ if(me.m===13&&grapeLink(me,i)){cool=0;arc(x,y,r+5,'#ffe14d',5,-1.57,-1.57+6.28*Math.max(0,(i===1?me.grapeS2Until:me.grapeUltFollow)-frame)/55)}
  if(me.m===12&&link13(me,i)){cool=0;arc(x,y,r+5,"#daff39",5,-1.57,-1.57+6.28*(me.flowUntil-frame)/135)}
  if(me.m===9&&me.n===i&&(i===1||i===2)&&!me.second&&me.t>=10){cool=0;arc(x,y,r+6,ripe(me)?"#ffec45":"#ffffff",6)}
  if(rec||again||i===3&&me.extra||i===2&&me.seal)cool=0
@@ -76,6 +77,6 @@ function paint(){
  if(mode!=='play'){
  g.fillStyle='#05091cb8';g.fillRect(0,0,1600,900);panel(460,151,680,658,'#101829f5',34)
  text(mode==='end'?result:'Tạm dừng',800,218,51,'#ffe0a2')
- text(P[0].m===12?'C1 / C2 × 2  •  A LƯU CHUYỂN  •  C1 → C2 LIÊN TRẢM  •  C2 → C1 XUYÊN ĐAO':P[0].m===11?'S1 PHI LÔI (+A 3 KUNAI)  •  S2 RASENGAN (ẤN BIẾN)  •  S3 PHẢN ĐÒN':P[0].m===10?'S1 XOAY CHÙY  •  S2 NHẢY ĐẬP CẢNH BÁO  •  S3 THIẾT ĐẦU':P[0].m===9?'S1 / S2 BẤM LẠI KHI LÓE  •  S3 ĐIỀU HƯỚNG':P[0].m===8?'S1 + A TỎA  •  CẦN NGẮM S2  •  S3 → A':P[0].m===7?'S1 ↔ S2  •  A NỐI CHIÊU  •  S3 PHẢN ĐÒN':!P[0].m?'2 ĐÒN ĐỔI DẠNG  •  S1 / S2 BẤM LẠI KHI SÁNG':P[0].m===6?'S2 → A  •  S2 → S1  •  100 Ý GIỮ S2  •  4 ĐIỂM ULT':P[0].m===5?'T ĐỔI KIẾM   •   GIỮ S1 KHI DÙNG QUANG KIẾM':P[0].m===4?'A → A → A   •   S1 → BAY   •   S3 × 2':P[0].m===3?'S1 → BAY   •   S3 × 2   •   S2 trên không → DỊCH':P[0].m===2?'Quýt  ·  S2 → Ấn    /    S3 → giữ A':P[0].m?'Ma Bá  ·  2 1 3 3 R':'Ngũ Quả  ·  A A 1 2 3 R',800,282,23)
+ text(P[0].m===13?'S1 LƯỚT VÔ ĐỊCH  •  S2 LẠC LÔI  •  S2 → S1 HỒI THIỂM  •  ULT → S2':P[0].m===12?'C1 / C2 × 2  •  A LƯU CHUYỂN  •  C1 → C2 LIÊN TRẢM  •  C2 → C1 XUYÊN ĐAO':P[0].m===11?'S1 PHI LÔI (+A 3 KUNAI)  •  S2 RASENGAN (ẤN BIẾN)  •  S3 PHẢN ĐÒN':P[0].m===10?'S1 XOAY CHÙY  •  S2 NHẢY ĐẬP CẢNH BÁO  •  S3 THIẾT ĐẦU':P[0].m===9?'S1 / S2 BẤM LẠI KHI LÓE  •  S3 ĐIỀU HƯỚNG':P[0].m===8?'S1 + A TỎA  •  CẦN NGẮM S2  •  S3 → A':P[0].m===7?'S1 ↔ S2  •  A NỐI CHIÊU  •  S3 PHẢN ĐÒN':!P[0].m?'2 ĐÒN ĐỔI DẠNG  •  S1 / S2 BẤM LẠI KHI SÁNG':P[0].m===6?'S2 → A  •  S2 → S1  •  100 Ý GIỮ S2  •  4 ĐIỂM ULT':P[0].m===5?'T ĐỔI KIẾM   •   GIỮ S1 KHI DÙNG QUANG KIẾM':P[0].m===4?'A → A → A   •   S1 → BAY   •   S3 × 2':P[0].m===3?'S1 → BAY   •   S3 × 2   •   S2 trên không → DỊCH':P[0].m===2?'Quýt  ·  S2 → Ấn    /    S3 → giữ A':P[0].m?'Ma Bá  ·  2 1 3 3 R':'Ngũ Quả  ·  A A 1 2 3 R',800,282,23)
  ;[mode==='end'?'Đấu lại':'Tiếp tục',teams?'Chọn lại đội': 'Đổi cặp  ›  '+pairs[(pair+1)%pairs.length].map(i=>names[i].split(' ')[0]).join(' vs '),bot?'Chuyển sang bia tập':'Bật đối thủ máy','Đấu lại từ đầu','Toàn màn hình','Về sảnh'].forEach((s,i)=>{panel(535,320+i*78,530,63,i?'#2a3a55':'#167466');text(s,800,352+i*78,27)})
  }}

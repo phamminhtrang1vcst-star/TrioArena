@@ -112,6 +112,7 @@ function perform(a,n){if(P.some(p=>p.m===6&&p.n===4&&p.t<48))return
  a.dashCount--;a.n=8;a.t=0;a.len=13;a.hit=false;a.queue=-1;a.inv=Math.max(9,a.inv);return
  }
  if(!a.m&&[1,2,4].includes(n))return nqAct(a,n)
+ if(a.m===13)return grapeAct(a,n)
  if(a.m===12)return act13(a,n)
  if(a.m===11)return plumAct(a,n)
  if(a.m===10)return melonAct(a,n)

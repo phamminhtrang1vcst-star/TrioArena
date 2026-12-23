@@ -28,8 +28,11 @@ function cpu(a){
  if(a.m===5&&goldWindow(a)&&a.n>0){act(a,3);return}
  if(next(a)>0){act(a,next(a));return}
  if(a.m===9&&[1,2].includes(a.n)&&a.t===19){act(a,a.n);return}
+ if(a.m===13&&grapeLink(a,1)&&a.t>=10){act(a,1);return}
+ if(a.m===13&&grapeLink(a,2)){act(a,2);return}
  if(a.m===12&&a.t===14&&link13(a,a.flowKey)){act(a,a.flowKey);return}
  if(a.n>=0||frame%21)return
+ if(a.m===13){act(a,a.r===100&&gap<520?4:!a.cd[2]&&gap<500?2:!a.cd[1]&&gap<420?1:0);return}
  if(a.m===12){if(gap<740)act(a,a.r===100&&gap<470?4:!a.cd[2]?2:gap<325&&!a.cd[1]?1:gap<300?0:3);return}
  if(a.m===11){
  if(a.r===100&&gap<460)act(a,4)
