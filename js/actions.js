@@ -31,7 +31,8 @@ function height(a){
  if(a.m===9&&a.n===2&&a.t<16)return 74*Math.sin(Math.PI*a.t/16)
  if(a.m===8&&!a.jump&&!a.fly&&!a.bind&&!a.bounce&&!a.fall)return appleLift(a)
  if(a.m===7&&!a.jump&&!a.fly&&!a.bind&&!a.bounce&&!a.fall)return a.n===4&&a.hit?161*(phase(a.t,57,70)-phase(a.t,71,77)):a.n===1?62*(phase(a.t,7,13)-phase(a.t,14,24)):0
- if(a.m===6&&a.n===2&&a.v===5)return 154*Math.sin(Math.PI*a.t/a.len);if(a.fall)return 170*a.fall/8;if(a.m>=3&&!a.jump&&!a.fly&&!a.bind&&!a.bounce)return a.m===5?goldHeight(a):berryHeight(a);return a.bind?156:a.fly?launchHeight(a):a.rebound?(a.bounce>=30?0:85*Math.sin(Math.PI*a.bounce/30)):a.bounce?169*Math.sin(Math.PI*a.bounce/48):a.jump?214*Math.sin(Math.PI*a.jump/46):0}
+ if(a.m===6&&a.n===2&&a.v===5)return 154*Math.sin(Math.PI*a.t/a.len);if(a.fall)return 170*a.fall/8;if(a.m===13&&!a.jump&&!a.fly&&!a.bind&&!a.bounce)return 0
+ if(a.m>=3&&!a.jump&&!a.fly&&!a.bind&&!a.bounce)return a.m===5?goldHeight(a):berryHeight(a);return a.bind?156:a.fly?launchHeight(a):a.rebound?(a.bounce>=30?0:85*Math.sin(Math.PI*a.bounce/30)):a.bounce?169*Math.sin(Math.PI*a.bounce/48):a.jump?214*Math.sin(Math.PI*a.jump/46):0}
 function next(a){
  if(!a.m||!a.hit)return -1
  if(a.m)return a.n===3&&a.extra?3:-1

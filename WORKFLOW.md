@@ -1,6 +1,6 @@
 # Trio Arena · V51 · Quy trình và danh sách kiểm tra tướng mới
 
-[Hướng dẫn V51 trên Gemini](https://share.gemini.google/A3vdPRDBL7ND) · [Nhánh main](https://github.com/phamminhtrang1vcst-star/TrioArena/tree/main) · Đối kháng 2.5D 3v3, 13 đấu sĩ (ID 0–12). Dự án cá nhân phi thương mại để chơi cùng bạn bè dịp Tết.
+[Hướng dẫn V51 trên Gemini](https://share.gemini.google/A3vdPRDBL7ND) · [Nhánh main](https://github.com/phamminhtrang1vcst-star/TrioArena/tree/main) · Đối kháng 2.5D 3v3, 14 đấu sĩ (ID 0–13). Dự án cá nhân phi thương mại để chơi cùng bạn bè dịp Tết.
 
 ## 1. Bản đồ tệp
 
@@ -78,7 +78,7 @@ Sáu tên trên là quy trình đã ghi nhận trong Gemini. Công cụ tiếp n
 - [ ] Nghe thử trên điện thoại, kiểm tra đòn thứ ba, kỹ năng và ưu tiên tuyệt kỹ khi hai người cùng ra chiêu.
 - [ ] Thử PvP trên hai thiết bị cùng V51, đối chiếu giọng với hành động của cả hai người.
 
-Chưa bắt đầu tướng tiếp theo. Để bắt đầu, gửi ảnh nhân vật và nguồn bộ chiêu.
+Nho Tia Chớp (ID 13) đã có trong game. Đã sửa vùng cắt avatar, đội hình, tải trận và tọa độ vẽ trong trận. Đã kiểm tra ảnh Canvas và 12 trạng thái vẽ. Cần thử lại trên điện thoại. Để bắt đầu, gửi ảnh nhân vật và nguồn bộ chiêu.
 
 ## 6. Câu mở đầu và kết thúc mỗi ngày
 

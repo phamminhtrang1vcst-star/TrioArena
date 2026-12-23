@@ -247,6 +247,6 @@ pair=pairs.findIndex(p=>p[0]===9&&p[1]===8)
 
 async function boot43(){
  lobby();draft=true;el('room').hidden=true;portrait=el('portraits')
- await Promise.all([portrait.decode(),photo13.decode(),pick13.decode()]);document.querySelector('p').hidden=true;drawDraft();requestAnimationFrame(loop)
+ await Promise.all([portrait.decode(),photo13.decode(),pick13.decode(),pick14.decode()]);document.querySelector('p').hidden=true;drawDraft();requestAnimationFrame(loop)
 }
 boot43().catch(()=>document.querySelector('p').textContent='Không tải được ảnh đội hình.')

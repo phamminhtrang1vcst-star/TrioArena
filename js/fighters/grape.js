@@ -119,7 +119,7 @@ function grapeDraw(a){
  if(a.prone){g.translate(-86,-42);g.rotate(1.48)}
  if(!j)g.scale(1,1+.014*Math.sin(frame*.11))
  if(j===1)g.translate(0,-5*Math.abs(Math.sin(frame*.39)))
- const tile=x=>g.drawImage(im,j%4*cw,Math.floor(j/4)*ch,cw,ch,x-dw*.5,-dh*foot[j],dw,dh)
+ const tile=x=>g.drawImage(im,j%4*cw,Math.floor(j/4)*ch,cw,ch,x-dw*.5,-dh*foot,dw,dh)
  if(n===1||n===4&&t<16){g.globalAlpha=.2;tile(-96);g.globalAlpha=.4;tile(-48);g.globalAlpha=1}
  tile(0);g.restore()
 }

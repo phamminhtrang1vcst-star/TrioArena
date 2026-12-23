@@ -36,4 +36,14 @@ for(let dir of [-1,1])for(let m=0;m<13;m++)for(let seq of ['0','1','2','21','4',
  if(seq==='42')assert(ultS2)
 }
 teams=[[13,0,1],[12,2,3]];reset();delay=0;draft=true;picks=[];drawDraft();choose43(1363,520);assert.deepEqual(picks,[13]);draft=false;lineup(100,false)
-console.log('GRAPE 182 OK')`)
+let grapeTiles=0
+ctx.drawImage=(img,...args)=>{
+ if(img===imgs[68]){assert(args.every(Number.isFinite));grapeTiles++}
+}
+for(const pose of [{},{walk:1},{jump:10},{stun:4},{prone:8},{n:8},{n:0,chain:1},{n:0,chain:2},{n:1},{n:2},{n:4,t:1},{n:4,t:30}]){
+ const a={...P[0],...pose},before=grapeTiles
+ assert(Number.isFinite(height(a)))
+ grapeDraw(a)
+ assert(grapeTiles>before)
+}
+console.log('GRAPE 182 OK + 12 render checks')`)

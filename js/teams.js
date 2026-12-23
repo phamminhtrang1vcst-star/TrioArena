@@ -18,7 +18,7 @@ function card43(m,x,y,w,h,j,side=0){
  g.beginPath();g.rect(0,0,w,h);g.clip()
  if(m!=null){
  let z=Math.min(w*1.23,(h-26)*.81),hh=z*500/360
- if(m===13)g.drawImage(pick14,180,0,720*w/(h-42),720,0,0,w,h-42);else if(m===12)g.drawImage(pick13,150,0,2048*w/(h-42),2048,0,0,w,h-42);else g.drawImage(portrait,m%6*360,Math.floor(m/6)*500,360,500,(w-z)/2,(h-hh)/2-12,z,hh)
+ if(m===13)crop44(m,0,0,w,h-42,true);else if(m===12)g.drawImage(pick13,150,0,2048*w/(h-42),2048,0,0,w,h-42);else g.drawImage(portrait,m%6*360,Math.floor(m/6)*500,360,500,(w-z)/2,(h-hh)/2-12,z,hh)
  g.fillStyle='#100e1bec';g.fillRect(0,h-42,w,42)
  g.font='bold 24px Arial,DejaVu Sans,sans-serif';g.fillStyle='#fff6d2';g.textAlign='center';g.fillText(names[m],w/2,h-13,w-10)
  }else text('+',w/2,h/2,80,'#ffe7ad')
@@ -32,7 +32,12 @@ function page43(){
 // Centre of the face, crop width and upper-body width in the portrait atlas.
 const faces44=[[190,155,210,285],[188,165,215,285],[185,180,220,285],[180,175,215,285],[195,160,210,280],[182,165,215,285],[185,165,215,285],[185,165,215,285],[185,180,220,285],[185,185,220,285],[185,205,225,295],[185,175,215,275]]
 function crop44(m,x,y,w,h,large){
- if(m===13){g.save();g.drawImage(large?pick14:avt14,large?280:0,0,large?491:512,large?720:512,x,y,w,h);g.restore();return}
+ if(m===13){
+  // Centre on the visor, with more room for the torso on tall cards.
+  const sh=large?720:380,sw=sh*w/h
+  g.drawImage(pick14,790-sw/2,large?0:60,sw,sh,x,y,w,h)
+  return
+ }
  if(m===12){g.save();g.translate(x+w,y);g.scale(-1,1);g.drawImage(photo13,large?370:460,large?90:130,large?1320:980,large?1934:980,0,0,w,h);g.restore();return}
  const [cx,cy,f,b]=faces44[m],sw=Math.min(360,large?b*1.23:f),sh=Math.min(500,sw*h/w)
  const sx=Math.max(0,Math.min(360-sw,cx-sw*.5)),sy=Math.max(0,Math.min(500-sh,cy-sh*(large?.32:.47)))
@@ -59,7 +64,7 @@ function drawDraft(){
  if(m==null){disc(x+176,386,54,'#42201155','#ffef9888');text('+',x+176,386,68,'#ffedb3');continue}
  const layer=surface(475,696),old=g
  g=layer.getContext('2d')
- m===13?g.drawImage(pick14,280,0,491,720,0,0,475,696):m===12?g.drawImage(pick13,140,90,1110,1110*696/475,0,0,475,696):crop44(m,0,0,475,696,true)
+ m===13?crop44(m,0,0,475,696,true):m===12?g.drawImage(pick13,140,90,1110,1110*696/475,0,0,475,696):crop44(m,0,0,475,696,true)
  g.globalCompositeOperation='destination-in'
  let mask=g.createLinearGradient(0,0,475,0)
  for(let [pos,alpha] of [[0,0],[.14,1],[.68,1],[.91,i===2?1:0],[1,0]])mask.addColorStop(pos,'rgba(0,0,0,'+alpha+')')
@@ -87,7 +92,7 @@ function drawDraft(){
  let x=971+m%5*120,y=200+Math.floor(m/5)*151,j=picks.indexOf(m)+1;g.save();g.translate(x,y);g.scale(.8,.8);x=y=0
  panel(x-5,y-5,143,143,'#422917',9)
  wash(x,y,133,133,['#2d2123','#a36127'])
- m===13?g.drawImage(avt14,0,0,512,512,x,y,133,133):m===12?g.drawImage(pick13,168,165,1060,1060,x,y,133,133):crop44(m,x,y,133,133,false)
+ m===13?crop44(m,x,y,133,133,false):m===12?g.drawImage(pick13,168,165,1060,1060,x,y,133,133):crop44(m,x,y,133,133,false)
  g.lineWidth=j?6:3;g.strokeStyle=j?'#ffbd12':'#cea34c';g.strokeRect(x,y,133,133)
  if(j){g.fillStyle='#270b07a1';g.fillRect(x,y,133,133);g.save();g.beginPath();g.rect(x,y,133,133);g.clip();rank44(j,x+66,y+73,1.06);g.restore()}g.restore()
  })
