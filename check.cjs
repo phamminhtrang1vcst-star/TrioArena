@@ -3,7 +3,7 @@ const ctx=new Proxy({measureText:()=>({width:50})},{get:(o,k)=>o[k]||(()=>ctx)})
 const cv={width:1280,height:720,getContext:()=>ctx,style:{},addEventListener(){}}
 global.Image=class{constructor(){this.width=this.height=this.naturalWidth=1254}}
 global.document={querySelector:()=>cv,createElement:()=>cv};global.window={}
-eval(Array.from(fs.readFileSync(__dirname+'/index.html','utf8').matchAll(/<script src="([^"]+)"/g),m=>fs.readFileSync(__dirname+'/'+m[1],'utf8')).join('\n').split('async function boot43()')[0]+`
+eval(Array.from(fs.readFileSync(__dirname+'/index.html','utf8').matchAll(/<script src="([^"]+)"/g),m=>fs.readFileSync(__dirname+'/'+m[1].split('?')[0],'utf8')).join('\n').split('async function boot43()')[0]+`
 sources.forEach((v,i)=>imgs[i]=new Image())
 portrait=new Image();draft=true;choose43(1250,543);choose43(1000,240);choose43(1140,240)
 assert.deepEqual(picks,[12,0,1]);draft=false
