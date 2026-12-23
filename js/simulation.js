@@ -1,5 +1,16 @@
 function heldButton(button){for(const i of held.values())if(i===button)return true;return false}
 function step(){
+ const timed=teams&&mode==='play'&&!delay&&!ko43
+ if(timed)clock43++
+ advanceCombat()
+ if(timed&&clock43>=ROUND_TICKS&&!ko43&&mode==='play'){
+  // Reuse the same elimination, score and PvP transitions as a knockout.
+  const best=Math.max(P[0].hp,P[1].hp),tie=P[0].hp===P[1].hp
+  for(const a of P)if(tie||a.hp<best)a.hp=0
+  checkKO()
+ }
+}
+function advanceCombat(){
  if(mode==='play'&&!delay&&plumSlow>0){
   plumSlow--
   if(shake)shake--
@@ -21,7 +32,6 @@ function step(){
 function simulationTick(){
  if(mode!=='play')return
  if(delay){delay--;if(!delay&&ko43)next43();return}
- if(teams)clock43++
  if(shake)shake--
  if(freeze){freeze--;return}
  const locked=mageLock()

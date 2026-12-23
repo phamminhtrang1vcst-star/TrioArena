@@ -1,4 +1,5 @@
 function defense(a){
+ if(a.m===3&&(a.flight>0||a.down>0))return 4
  if(a.m===14&&a.n===1)return 4
  if(a.inv||a.m===13&&(a.n===4||a.n===1&&a.t>=2&&a.t<=19)||a.m===11&&(a.n===4||a.n===1&&!a.plumS1Alt&&a.t>=5&&a.t<=30||a.n===2&&a.plumTP&&a.t<=20||a.n===0&&a.chain===3&&a.t<=7)||a.m===10&&(a.n===4||a.n===2&&a.t<=25)||a.m===8&&a.n===4&&a.t>=30||a.m===7&&a.n===4&&a.hit||a.m===6&&a.n===4)return 4
  if(a.m===11&&a.n===3&&a.plumCounter)return 2

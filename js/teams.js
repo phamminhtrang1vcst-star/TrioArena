@@ -1,4 +1,5 @@
 const berryPick=new Image();berryPick.src="assets/berry_pick.webp"
+const ROUND_TICKS=120*60
 let teams=null,picks=[],slots=[0,0],bout=1,clock43=0,ko43='',draft=false,portrait,audioJobs=[]
 function ribbon(s,x,y,h,w){
  g.save();g.translate(x,y);g.transform(1,-.025,-.13,h>=100?1.19:1,0,0)
@@ -159,7 +160,7 @@ function hud43(){
  if(!P[i].hp){let x=i?1510:90;for(let d of [-1,1])line(x-26,43+d*25,x+26,43-d*25,'#ff4412',11)}
  }
  ribbon('HIỆP '+bout,800,19,26,145)
- const sec=Math.floor(clock43/60)
+ const sec=Math.max(0,Math.ceil((ROUND_TICKS-clock43)/60))
  brush40(String(Math.floor(sec/60)).padStart(2,'0'),760,58,42,false,true)
  brush40(String(sec%60).padStart(2,'0'),840,58,42,false,true)
  for(let y of [51,64])disc(800,y,3,'white')

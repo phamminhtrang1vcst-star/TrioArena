@@ -98,4 +98,34 @@ for(const state of ['stun','bind','fly','bounce','fall']){
  assert(resolve(a,100,10,0,1))
 }
 console.log('450 matchups + 5 recovery tests OK')
+keys.clear();bot=false
+for(let m=0;m<15;m++){
+ teams=[[3,1,2],[m,4,5]];reset();delay=0
+ const [a,b]=P
+ press(3);assert(a.flight>0)
+ for(let i=0;i<237;i++){
+  assert(a.flight||a.down)
+  for(let n of [0,1,2,3,4])assert(!resolve(b,100,30,0,n))
+  assert(a.hp===12000&&!a.stun&&!a.bind)
+  step()
+ }
+ assert(!a.flight&&!a.down)
+ assert(resolve(b,100,30,0,1))
+}
+for(const delta of [1,0,-1]){
+ teams=[[3,1,2],[9,4,5]];reset()
+ for(let i=0;i<120;i++)step()
+ assert.equal(clock43,0)
+ P[0].hp=5000+delta;P[1].hp=5000
+ for(let i=0;i<7199;i++)step()
+ assert(!ko43&&clock43===7199)
+ freeze=2;step()
+ assert(ko43&&clock43===7200)
+ assert.deepEqual(score,[+(delta>=0),+(delta<=0)])
+ for(let i=0;i<105;i++)step()
+ assert.equal(bout,2);assert.equal(clock43,0)
+ assert.deepEqual(slots,[+(delta<=0),+(delta>=0)])
+ assert.equal(P[0].hp,delta>0?5001:12000);assert.equal(P[1].hp,delta<0?5000:12000)
+}
+console.log('V4 flight + timeout OK')
 `)
