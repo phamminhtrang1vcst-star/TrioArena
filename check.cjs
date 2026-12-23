@@ -57,4 +57,16 @@ for(let dir of [-1,1])for(let m=0;m<15;m++)for(let seq of ['0','1','111','222','
 draft=true;picks=[];drawDraft();choose43(971+4*120+20,200+2*151+20);assert.deepEqual(picks,[14]);picks=[14,0,1];drawDraft();draft=false;teams=[[14,0,1],[13,2,3]];lineup(100,false)
 teams=[[14,0,1],[11,2,3]];reset();delay=0;{let [pa,pb]=P;peachTick(pa);pb.x=pa.x+140;pa.peachBits=15;pa.r=100;peachAct(pa,4);assert(pa.special&&Number.isFinite(height(pa)));pa.t=64;pb.hp=1500;peachStep(pa);assert.equal(pb.hp,840);assert.equal(pb.m,11);assert.equal(pa.m,14);assert.deepEqual(teams,[[14,0,1],[11,2,3]])}
 console.log('PEACH OK')
+for(const dir of [-1,1])for(const timing of [2,4,9,15]){
+ teams=[[14,1,2],[9,3,4]];reset();delay=0
+ const [a,b]=P;a.x=800;b.x=800+dir*190;a.f=dir;b.f=-dir;press(0)
+ let hp=b.hp,count=0
+ for(let i=0;i<180&&count<6;i++){
+  step()
+  if(a.n===0&&a.chain<6&&a.t===timing)press(0)
+  if(b.hp!==hp){count++;hp=b.hp;assert.equal(a.chain,count);assert.equal(!!b.prone,count===6)}
+  if(count&&count<6)assert(b.stun>0&&!b.prone)
+ }
+ assert.equal(count,6);assert.equal(hp,11480)
+}
 `)

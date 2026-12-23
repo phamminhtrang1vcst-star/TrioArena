@@ -206,7 +206,7 @@ function resolve(a,dmg,cc,rage,n=a.n){
   return true
  }
  if(p.finish){floorHit(b);b.x+=a.f*(n===4?95:65);return true}
- b.stun=Math.max(b.stun,cc>=34?cc:n===0?15:Math.max(cc,n===4||dmg>=140?27:cc))
+ b.stun=Math.max(b.stun,cc>=34||a.m===14&&n===0?cc:n===0?15:Math.max(cc,n===4||dmg>=140?27:cc))
  if(n===0&&!b.fly&&!b.bind&&!b.bounce){b.push=7;b.x+=a.f*6}
  return true
 }

@@ -61,7 +61,7 @@ function normalInput(a,held=false){
  if(normalReady(a)){
   a.n=-1;a.queue=-1;a.confirm=false;a.follow=0
   perform(a,0)
- }else if(!held&&a.t>=linkTick(a)-7){
+ }else if(!held&&(a.m===14?a.chain<6&&a.t>=2:a.t>=linkTick(a)-7)){
   a.queue=0
  }
 }

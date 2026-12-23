@@ -1,3 +1,4 @@
+const berryPick=new Image();berryPick.src="assets/berry_pick.webp"
 let teams=null,picks=[],slots=[0,0],bout=1,clock43=0,ko43='',draft=false,portrait,audioJobs=[]
 function ribbon(s,x,y,h,w){
  g.save();g.translate(x,y);g.transform(1,-.025,-.13,h>=100?1.19:1,0,0)
@@ -32,6 +33,7 @@ function page43(){
 // Centre of the face, crop width and upper-body width in the portrait atlas.
 const faces44=[[190,155,210,285],[188,165,215,285],[185,180,220,285],[180,175,215,285],[195,160,210,280],[182,165,215,285],[185,165,215,285],[185,165,215,285],[185,180,220,285],[185,185,220,285],[185,205,225,295],[185,175,215,275]]
 function crop44(m,x,y,w,h,large){
+ if(m===3){const sh=large?1152:680,sw=sh*w/h;g.drawImage(berryPick,1150-sw/2,large?0:112,sw,sh,x,y,w,h);return}
  if(m===14){const sh=large?756:390,sw=Math.round(sh*w/h);if(pick15.naturalWidth)g.drawImage(pick15,629-sw/2,large?0:168,sw,sh,x,y,w,h);return}
  if(m===13){
   // Centre on the visor, with more room for the torso on tall cards.

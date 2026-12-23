@@ -9,7 +9,7 @@ function peachAct(a,i){
  const skill=i===1||i===2
  if(a.n>=0&&!peachLink(a,i))return
  if(skill&&!(a.chakra>=1)||i===4&&a.r<100)return
- if((online||!a.i)&&axisX())a.f=Math.sign(axisX())
+ if(i===0&&frame-a.last<46&&a.chain<6&&dist(a)<340)a.f=Math.sign(other(a).x-a.x)||a.f;else if((online||!a.i)&&axisX())a.f=Math.sign(axisX())
  if(skill){
   if(a.n===3-i&&a.variant==='s'+a.n+'0')a.stage[i]=2
   if(!(frame<a.window))a.stage=[0,0,0]
@@ -53,7 +53,7 @@ function peachStep(a){
   else if(t<=a.pre)advance(a,12,140)
   if(t===a.pre){
    peachFx(a,'slash',a.x+a.f*100,110,j===6?360:240)
-   if(peachHit(a,[0,62,68,76,82,92,140][j],j===6?340:270,j===6?26:14,j===4?28:j===5?22:0)&&j===6)floorHit(b)
+   if(peachHit(a,[0,62,68,76,82,92,140][j],j===6?340:270,j===6?26:a.len-a.pre+14,j===4?36:j===5?34:0)&&j===6)floorHit(b)
   }
  }else if(v==='s10'){
   if(t===10){peachFx(a,'wing',a.x+f*140,120,420);peachHit(a,170,380,20,30)}
@@ -103,11 +103,11 @@ function peachDraw(a){
  else j=Math.floor(frame/18)%2
  const cw=im.naturalWidth/4,ch=im.naturalHeight/4
  const dw=218,dh=245,fy=PEACH_FOOT[j]||0.94
- g.save();g.translate(a.x,floor-height(a));g.scale(-a.f,1)
+ g.save();g.translate(a.x,floor-height(a));g.scale(j===5?-a.f:a.f,1)
  if(j<=1)g.scale(1,1+.014*Math.sin(frame*.11))
  if(j===2||j===3)g.translate(0,-4*Math.abs(Math.sin(frame*.38)))
  const tile=x=>g.drawImage(im,(j%4)*cw,Math.floor(j/4)*ch,cw,ch,x-dw*.5,-dh*fy,dw,dh)
- if(n===2||n===8||n===4&&t<20){g.globalAlpha=.2;tile(92);g.globalAlpha=.42;tile(46);g.globalAlpha=1}
+ if(n===2||n===8||n===4&&t<20){g.globalAlpha=.2;tile(-92);g.globalAlpha=.42;tile(-46);g.globalAlpha=1}
  tile(0);g.restore()
 }
 
